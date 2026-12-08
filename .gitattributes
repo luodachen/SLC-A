@@ -1,0 +1,12 @@
+# Normalise line endings so that the analysis scripts run unchanged on Linux and
+# macOS: shell, R and Python sources must stay LF even on a Windows checkout.
+* text=auto eol=lf
+*.sh text eol=lf
+*.R  text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+NOTICE  text eol=lf
+*.png  binary
+*.tiff binary
+*.rds  binary

@@ -1,0 +1,47 @@
+SLC-A — third-party components and data provenance
+
+This repository contains only original analysis code written by the authors.
+No third-party source code, and no data, are redistributed here. The files
+below are obtained by the reader with the scripts in 02_scripts/ and remain
+under their own terms.
+
+1. Runtime software (installed by the user, not included)
+
+   R                          GPL-2      https://www.r-project.org/
+   data.table                 MPL-2.0    CRAN
+   EpiDISH                    GPL-2      Bioconductor
+   IlluminaHumanMethylation450kanno.ilmn12.hg19
+                              Bioconductor license (see package DESCRIPTION)
+
+   Optional, used only when installed (S00_config.R probes for them and falls
+   back otherwise):
+
+   rms                        GPL-2+
+   segmented                  GPL-2+
+   WGCNA                      GPL-2+
+   diptest                    GPL-2+
+   pROC                       GPL-3
+   survival                   LGPL-2.1
+
+   Our scripts call these packages through library()/requireNamespace() and do
+   not link to or embed their source. Anyone redistributing a modified copy of
+   one of these packages must comply with that package's own licence; the MIT
+   licence in LICENSE applies to the authors' code only.
+
+2. Restricted cubic splines
+
+   rcs_basis() in 02_scripts/S00_config.R is an independent implementation of
+   the Harrell truncated-power basis as published in Harrell FE Jr,
+   Regression Modeling Strategies (2nd ed., Springer, 2015, §2.4.2). It spans
+   the same function space as rms::rcs() but shares no code with rms, and the
+   two are not numerically identical unless the knots are scaled the same way.
+
+3. Data
+
+   TCGA-LUAD (UCSC Xena), GSE39279 and GSE50660 are public data sets. They are
+   not redistributed in this repository; download_tcga*.sh / download_*.py and
+   00_prepare_external_raw.py retrieve them from their original archives. Use of
+   these data is governed by the terms of the originating repositories
+   (dbGaP/NCI for TCGA, GEO/NCBI for the series). MD5 checksums of the exact
+   files used are listed in README.md §5 so that the analysis can be reproduced
+   against an identical snapshot.

@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# SLC-A (TCGA-LUAD smoking methylation) : GitHub upload ignore rules
+# Rename this file to .gitignore at the repository root before `git init`.
+# Principle: the repository stores CODE ONLY. Raw data, intermediate results,
+# figures, manuscripts, logs and personal workspace state stay local.
+# ---------------------------------------------------------------------------
+
+# --- raw and derived data ---------------------------------------------------
+01_data/
+02_figures/
+03_tables/
+04_ESM/
+06_analysis_outputs/
+08_figure_output/
+09_R_regen/
+**/*.rds
+**/*.rda
+**/*.RData
+**/*.Rhistory
+**/*.gz
+**/*.bz2
+**/*.rar
+**/*.zip
+
+# --- result tables and figures ---------------------------------------------
+03_results/
+04_figures/
+02_figures/for_submission_TIFF/
+**/*.tiff
+**/*.tif
+
+# --- manuscripts, reviews and submission files -----------------------------
+# Pre-submission text, internal review/process notes and submission archives are
+# never part of the reproducibility package. Rules are deliberately generic so
+# that this file does not enumerate internal documents.
+05_manuscript/
+01_manuscript/
+05_admin/
+manuscript_*
+*draft_full.txt
+*.docx
+*.xlsx
+*.pdf
+*.md.bak
+*.md
+!README.md
+*submission*
+github_upload*
+# manuscript build script embeds pre-publication text
+02_scripts/build_submission_v2.py
+
+# --- logs and local environment --------------------------------------------
+06_logs/
+*.log
+*.tmp
+.Rproj.user/
+.Renviron
+.env
+.env.*
+
+# --- local-only hidden directories (local state, caches) -------------------
+# Any dot-directory at the repository root is local state and never part of the
+# package. Naming it explicitly would put a tool name into a public file, so the
+# rule is written generically; the entries below are re-included because they do
+# belong to the repository.
+/.*/
+!/.gitignore
+!/.gitattributes
+!/.github/
+
+# --- OS / editor clutter ---------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- staging area for the public repository (never commit twice) -----------
+dist/
