@@ -30,9 +30,8 @@
 **/*.tif
 
 # --- manuscripts, reviews and submission files -----------------------------
-# Pre-submission text, internal review/process notes and submission archives are
-# never part of the reproducibility package. Rules are deliberately generic so
-# that this file does not enumerate internal documents.
+# Manuscripts, reviews and submission archives live outside this repository;
+# the patterns below are deliberately generic.
 05_manuscript/
 01_manuscript/
 05_admin/
@@ -46,9 +45,6 @@ manuscript_*
 !README.md
 *submission*
 github_upload*
-# manuscript build script embeds pre-publication text
-02_scripts/build_submission_v2.py
-
 # --- logs and local environment --------------------------------------------
 06_logs/
 *.log

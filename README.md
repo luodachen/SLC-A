@@ -223,11 +223,6 @@ Third-party software, data and the origin of the spline basis are documented in
 power basis rather than a copy of `rms`. Data sets keep the terms of their
 originating archives (dbGaP/NCI for TCGA, GEO/NCBI for GSE39279 and GSE50660).
 
-The manuscript build script (`02_scripts/build_submission_v2.py`) is **not** part
-of this repository: it embeds the pre-publication text of the article. The
-analysis pipeline it depends on is fully included, and every number in the paper
-can be regenerated from it.
-
 ## 9. Use of AI-assisted tools
 
 An LLM-based writing assistant (DeepSeek-V4.1-Flash) was used only for language
